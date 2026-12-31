@@ -1,0 +1,15 @@
+Lighthouse
+Copyright (c) 2026 Haruo4204. All rights reserved.
+
+You may download, install and run Lighthouse, free of charge, for personal
+use and to evaluate it. You may not sell it, publish copies of it, or present
+it as your own. Its source code is not provided.
+
+This does not limit the rights that the licences of third-party components
+give you. Those components, listed in THIRD_PARTY_NOTICES.md, stay under their
+own licences. In particular, you may replace libmpv-2.dll with a modified
+version, and reverse engineer Lighthouse to debug such modifications, as the
+GNU Lesser General Public License 3.0 allows.
+
+Lighthouse is provided "as is", without warranty of any kind. To the extent
+the law allows, the author is not liable for any damage from its use.
