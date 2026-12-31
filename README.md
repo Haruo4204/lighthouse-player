@@ -9,6 +9,7 @@ with its own player. I designed and built it as a personal project.
 
 - **One library** for titles from several catalogs, with watch progress, collections, history and statistics.
 - **Search** over every catalog at once. Answers appear as they arrive, and Enter shows every match on one page.
+- **People.** Search for an actor or director, or choose a name on a details page, to see their films and shows.
 - **A Home page that adapts.** It learns what you like from what you watch. This happens on the
   computer; there is no Lighthouse account or server.
 - **A built-in player** with subtitles, audio tracks, playback speed, episodes and resume.
@@ -42,6 +43,10 @@ Some of the parts I spent the most time on:
 **[Download the installer](https://github.com/Haruo4204/lighthouse-player/releases/latest)** for 64-bit Windows 10 or 11.
 It installs for you only, without an administrator.
 
+![The installer](docs/installer.png)
+
+No extensions are installed. Lighthouse starts empty and leads you to the page where you add the ones you want.
+
 The installer isn't code-signed, so Windows may say the publisher is unknown. The release lists its
 SHA-256, so you can check the file you got.
 
@@ -52,6 +57,8 @@ Lighthouse contains no films or shows and no source of them.
 The source code isn't public. This page has the program and its description. See [LICENSE](LICENSE).
 The free libraries inside keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 and [the playback library's source](PLAYBACK-SOURCE.md).
+
+The films and shows of a person come from Wikidata.
 
 Lighthouse isn't made or approved by Stremio, TMDB, OpenSubtitles or any other service. It uses the TMDB
 API but is not endorsed or certified by TMDB.
