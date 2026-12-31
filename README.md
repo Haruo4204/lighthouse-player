@@ -56,7 +56,13 @@ Lighthouse contains no films or shows and no source of them.
 
 Start with a single stream provider. Open its setup page, choose your options, then copy the generated manifest URL into **Settings → Extensions**. If the provider offers a direct manifest, you can paste that URL as-is. Keep configured manifest URLs private when they contain service credentials.
 
-The order below is a setup priority. Playback depends on the type of stream an add-on returns. Prefer a directly playable HTTPS source you’re authorized to access. If an add-on only returns a torrent or magnet, verify that your Lighthouse build supports it before relying on it. Automatic source selection and fallback across this list have not been verified in Lighthouse 0.1.0.
+The table is the recommended setup order for the **0.1.0** download.
+
+### In development
+
+The development branch adds this ranked list to **Extensions**. **Enable** previews a ready-to-install manifest. **Setup** opens the provider’s configuration page. After you enable a stream provider, **Play** tries eligible sources in priority order and can switch if the first source fails to start. These changes are pending a packaged release.
+
+Windows testing confirmed live Torrentio playback with Blender’s *Big Buck Bunny* and automatic recovery from a deliberately broken HTTPS source to a working stream. Streaming availability varies by provider, configuration, and title. Comet returned HTTP 403 for the test title and MediaFusion and Peerflix returned no streams for it. Public Domain Movies returned a source for *The Kid*, but playback did not start in that test. The hosted TMDB add-on manifest timed out.
 
 | Priority | Add-on | Purpose and setup |
 | --- | --- | --- |
