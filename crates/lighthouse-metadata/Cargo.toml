@@ -1,0 +1,31 @@
+[package]
+name = "lighthouse-metadata"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "Metadata provider abstraction, caching, and addon-backed adapter for Lighthouse"
+
+[dependencies]
+lighthouse-core.workspace = true
+lighthouse-addon.workspace = true
+lighthouse-db.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+url.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+percent-encoding = "2.3"
+
+[dev-dependencies]
+# Fixture HTTP server in tests only (hand-rolled HTTP/1.1 on TcpListener).
+tokio = { workspace = true, features = ["net", "io-util"] }
+# Cross-module selection->playback integration test only
+# (tests/selection_playback.rs). Not a production dependency:
+# lighthouse-metadata must not depend on the player at runtime.
+lighthouse-player = { path = "../lighthouse-player" }

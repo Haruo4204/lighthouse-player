@@ -1,0 +1,29 @@
+{
+  "_comment": "Template. Fill every field at acquisition (docs/PACKAGING.md section 5); the filled copy ships as LICENSES/libmpv-provenance.json in installer and portable zip. Nulls/placeholders must fail packaging. Hash pinning proves byte-identity, not licence correspondence - both are recorded here.",
+  "acquired_by": null,
+  "acquired_on": null,
+  "archive_sha256": null,
+  "asset_name": null,
+  "corresponding_source": {
+    "bundle_url_same_host_as_binary": null,
+    "covers": "mpv, FFmpeg, and every statically included copyleft library, exact shipped build"
+  },
+  "dll_name": "libmpv-2.dll",
+  "dll_sha256": null,
+  "dll_size_bytes": null,
+  "download_url": null,
+  "handling": "DLL shipped byte-unmodified beside the exe; never stripped, re-signed, embedded, runtime-hash-enforced, or downloaded on first run. Replaceable by the user (LGPL).",
+  "licence_evidence": {
+    "ffmpeg_enable_gpl": "absent (verify; --enable-gpl means GPL - reject the build. --enable-version3 WITHOUT --enable-gpl is LGPLv3 and is expected for this variant - do not reject on version3 alone)",
+    "ffmpeg_nonfree_components": "none (verify)",
+    "gpl_components_inside_dll": "zero (verify per-component; any GPL component rejects the build)",
+    "mpv_gpl_option": "-Dgpl=false (verify from the build's own records at acquisition)",
+    "static_component_inventory": null
+  },
+  "mpv_version": "0.42.0",
+  "rejected_sources": "shinchiro/SourceForge (GPLv3), zhongfly as primary (disclaimer + short retention) - docs/LICENSING.md section 3",
+  "variant": "official LGPLv3 x86_64 (plain x86_64 baseline, not AVX2/-v3)",
+  "archive_size_bytes": null,
+  "release_url": null,
+  "ci_run_url": null
+}

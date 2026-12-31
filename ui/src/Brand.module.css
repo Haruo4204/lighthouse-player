@@ -1,0 +1,34 @@
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.brand { display: inline-flex; align-items: center; gap: .42em; color: #fff; font: 600 19px/1 var(--font-sans); letter-spacing: -.035em; white-space: nowrap; }
+.brand svg { width: 1.75em; height: 1.75em; margin-right: -.1em; overflow: visible; }
+
+.intro { position: absolute; z-index: 60; inset: 0; overflow: hidden; }
+.dark { position: absolute; inset: 0; background: #0b0a0c; }
+/* The lamp turns once. What its light passes over becomes visible. */
+.sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from calc(var(--sweep) - 17deg) at var(--lamp-x, 50%) var(--lamp-y, 50%),
+    transparent 0, #ffcf8a0d 6deg, #ffcf8a33 16deg, #ffcf8a0d 27deg, transparent 34deg);
+  mask-image: radial-gradient(circle at var(--lamp-x, 50%) var(--lamp-y, 50%), transparent 26px, #000 60px, transparent 85vmax);
+  animation: turn 1250ms cubic-bezier(.45, .05, .35, 1) 160ms both;
+}
+.place { position: absolute; inset: 0; display: grid; place-items: center; }
+.large { font-size: 50px; transform-origin: 0 0; will-change: transform; }
+.large svg { animation: arrive 420ms ease both; }
+.large [data-lamp] { animation: light 380ms ease 120ms both; }
+.large [data-beam] { transform-origin: 45px 40px; animation: point 420ms cubic-bezier(.22, 1, .36, 1) 850ms both; }
+.large span { mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-size: 260% 100%; animation: reveal 620ms cubic-bezier(.4, 0, .2, 1) 760ms both; padding: .2em .1em .2em 0; margin: -.2em -.1em -.2em 0; }
+.intro[data-calm="true"] :is(.sweep, .large svg, .large span, .large [data-lamp], .large [data-beam]) { animation: none; }
+.intro[data-calm="true"] .sweep { display: none; }
+
+@keyframes turn {
+  from { --sweep: -75deg; opacity: 0; }
+  22%, 72% { opacity: 1; }
+  to { --sweep: 165deg; opacity: 0; }
+}
+@keyframes arrive { from { opacity: 0; } }
+@keyframes light { from { opacity: .12; } }
+@keyframes point { from { opacity: 0; transform: scaleX(.1); } }
+@keyframes reveal { from { mask-position: 100% 0; } to { mask-position: 0 0; } }

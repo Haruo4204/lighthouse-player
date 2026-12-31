@@ -1,0 +1,23 @@
+{
+  "build": { "beforeBuildCommand": "" },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Lighthouse",
+    "copyright": "Lighthouse",
+    "category": "Entertainment",
+    "shortDescription": "Movies, shows and anime",
+    "icon": ["icons/icon.ico"],
+    "resources": {
+      "../packaging/windows/out/libmpv/libmpv-2.dll": "libmpv-2.dll",
+      "../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md",
+      "../packaging/windows/licenses/LGPL-3.0.txt": "licenses/LGPL-3.0.txt",
+      "../packaging/windows/licenses/GPL-3.0.txt": "licenses/GPL-3.0.txt"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "installerIcon": "icons/icon.ico", "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "../packaging/windows/installer/look.nsh" }
+    }
+  }
+}

@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "note": "Original fictional titles; artwork is real licensed photography (Pexels License, plus one NASA public-domain image), cropped/resized per fixtures/README.md attribution. No copyrighted film stills, no AI-generated art, no text baked into images. Sample/dev use only.",
+  "featured_order": [
+    "saltlight",
+    "the-ember-road",
+    "the-moon-thief",
+    "whiteout"
+  ],
+  "titles": [
+    {
+      "id": "sample:saltlight",
+      "slug": "saltlight",
+      "title": "Saltlight",
+      "kind": "movie",
+      "year": 2025,
+      "genres": [
+        "Drama"
+      ],
+      "shelf": "featured",
+      "poster": "saltlight-poster.jpg",
+      "backdrop": "saltlight-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "runtime_mins": 134,
+      "description": "The last keeper on a drowned coast lights his lamp for a ship nobody else believes is coming."
+    },
+    {
+      "id": "sample:low-orbit",
+      "slug": "low-orbit",
+      "title": "Low Orbit",
+      "kind": "movie",
+      "year": 2024,
+      "genres": [
+        "Sci-Fi"
+      ],
+      "shelf": "continue-watching",
+      "poster": "low-orbit-poster.jpg",
+      "backdrop": "low-orbit-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "progress": {
+        "position_secs": 3240,
+        "duration_secs": 6000,
+        "fraction": 0.54,
+        "remaining_mins": 46
+      },
+      "runtime_mins": 100,
+      "description": "A salvage pilot on a decaying station takes one last contract: tow a silent satellite home before its orbit, and hers, runs out."
+    },
+    {
+      "id": "sample:the-pass",
+      "slug": "the-pass",
+      "title": "The Pass",
+      "kind": "series",
+      "year": 2024,
+      "genres": [
+        "Thriller"
+      ],
+      "shelf": "continue-watching",
+      "poster": "the-pass-poster.jpg",
+      "backdrop": "the-pass-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "seasons": 2,
+      "episode": [
+        2,
+        4
+      ],
+      "progress": {
+        "position_secs": 780,
+        "duration_secs": 3000,
+        "fraction": 0.26,
+        "remaining_mins": 37
+      },
+      "description": "Two border guards on opposite sides of a mountain pass start leaving each other signals neither command post can read.",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "The Lantern Line",
+          "description": "A light appears on the far ridge where no patrol should be.",
+          "runtime_mins": 52
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "Weather Coming",
+          "description": "A storm seals the pass with both garrisons watching the same road.",
+          "runtime_mins": 49
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "What the Snow Keeps",
+          "description": "A missing courier's pack turns up on the wrong side of the wire.",
+          "runtime_mins": 54
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "Signal Fire",
+          "description": "One guard risks a message the other may not survive answering.",
+          "runtime_mins": 51
+        }
+      ]
+    },
+    {
+      "id": "sample:the-glasshouse",
+      "slug": "the-glasshouse",
+      "title": "The Glasshouse",
+      "kind": "movie",
+      "year": 2025,
+      "genres": [
+        "Drama"
+      ],
+      "shelf": "continue-watching",
+      "poster": "the-glasshouse-poster.jpg",
+      "backdrop": "the-glasshouse-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "progress": {
+        "position_secs": 3060,
+        "duration_secs": 4200,
+        "fraction": 0.7286,
+        "remaining_mins": 19
+      },
+      "runtime_mins": 70,
+      "description": "Estranged siblings inherit their mother's glasshouse and one summer to decide whether anything in it is worth keeping alive."
+    },
+    {
+      "id": "sample:encore",
+      "slug": "encore",
+      "title": "Encore",
+      "kind": "movie",
+      "year": 2023,
+      "genres": [
+        "Drama",
+        "Music"
+      ],
+      "shelf": "continue-watching",
+      "poster": "encore-poster.jpg",
+      "backdrop": "encore-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "progress": {
+        "position_secs": 3780,
+        "duration_secs": 10440,
+        "fraction": 0.3621,
+        "remaining_mins": 111
+      },
+      "runtime_mins": 174,
+      "description": "A retired session singer is booked for one night in the club that fired her, fronting a band half her age."
+    },
+    {
+      "id": "sample:ristola",
+      "slug": "ristola",
+      "title": "Ristola",
+      "kind": "series",
+      "year": 2024,
+      "genres": [
+        "Drama"
+      ],
+      "shelf": "continue-watching",
+      "poster": "ristola-poster.jpg",
+      "backdrop": "ristola-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "seasons": 1,
+      "episode": [
+        1,
+        3
+      ],
+      "progress": {
+        "position_secs": 1200,
+        "duration_secs": 2880,
+        "fraction": 0.4167,
+        "remaining_mins": 28
+      },
+      "description": "A family restaurant in a shrinking harbour town fights the season, the bank, and its own recipes.",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "First Service",
+          "description": "The new menu launches to a dining room of regulars who hate change.",
+          "runtime_mins": 44
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "The Loan",
+          "description": "A bank visit forces the family to price what the restaurant is really worth.",
+          "runtime_mins": 46
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "Harbour Festival",
+          "description": "The busiest night of the year arrives with half a kitchen staff.",
+          "runtime_mins": 45
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "Her Recipe",
+          "description": "A notebook surfaces with the dish nobody has dared to cook since.",
+          "runtime_mins": 47
+        }
+      ]
+    },
+    {
+      "id": "sample:the-red-wing",
+      "slug": "the-red-wing",
+      "title": "The Red Wing",
+      "kind": "movie",
+      "year": 2025,
+      "genres": [
+        "Thriller"
+      ],
+      "shelf": "recommended",
+      "poster": "the-red-wing-poster.jpg",
+      "backdrop": "the-red-wing-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "runtime_mins": 109,
+      "description": "An air-ambulance pilot flies one patient too many across a border that has just closed behind her."
+    },
+    {
+      "id": "sample:lantern-street",
+      "slug": "lantern-street",
+      "title": "Lantern Street",
+      "kind": "movie",
+      "year": 2024,
+      "genres": [
+        "Romance"
+      ],
+      "shelf": "recommended",
+      "poster": "lantern-street-poster.jpg",
+      "backdrop": "lantern-street-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "runtime_mins": 97,
+      "description": "Every evening a lamplighter and a night-market cook cross paths on the same street, each certain the other is leaving."
+    },
+    {
+      "id": "sample:the-ember-road",
+      "slug": "the-ember-road",
+      "title": "The Ember Road",
+      "kind": "movie",
+      "year": 2025,
+      "genres": [
+        "Adventure"
+      ],
+      "shelf": "recommended",
+      "poster": "the-ember-road-poster.jpg",
+      "backdrop": "the-ember-road-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "runtime_mins": 161,
+      "description": "A courier carrying the last coal of a burned city walks a desert road where every town wants the fire for itself."
+    },
+    {
+      "id": "sample:edgewalker",
+      "slug": "edgewalker",
+      "title": "Edgewalker",
+      "kind": "movie",
+      "year": 2024,
+      "genres": [
+        "Adventure"
+      ],
+      "shelf": "recommended",
+      "poster": "edgewalker-poster.jpg",
+      "backdrop": "edgewalker-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "runtime_mins": 126,
+      "description": "A cliff-path guide who swore off the route takes one final crossing to bring her brother's boat home."
+    },
+    {
+      "id": "sample:the-moon-thief",
+      "slug": "the-moon-thief",
+      "title": "The Moon Thief",
+      "kind": "movie",
+      "year": 2025,
+      "genres": [
+        "Fantasy"
+      ],
+      "shelf": "recommended",
+      "poster": "the-moon-thief-poster.jpg",
+      "backdrop": "the-moon-thief-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "runtime_mins": 112,
+      "description": "A rooftop thief steals a jar of moonlight and discovers everyone in the city has been saving up to buy it back."
+    },
+    {
+      "id": "sample:whiteout",
+      "slug": "whiteout",
+      "title": "Whiteout",
+      "kind": "movie",
+      "year": 2024,
+      "genres": [
+        "Thriller"
+      ],
+      "shelf": "recommended",
+      "poster": "whiteout-poster.jpg",
+      "backdrop": "whiteout-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "bright_fixture": true,
+      "runtime_mins": 101,
+      "description": "A research team snowed in with a stranger must decide which of them the storm actually brought."
+    },
+    {
+      "id": "sample:blackwood",
+      "slug": "blackwood",
+      "title": "Blackwood",
+      "kind": "series",
+      "year": 2023,
+      "genres": [
+        "Horror"
+      ],
+      "shelf": "series-to-begin",
+      "poster": "blackwood-poster.jpg",
+      "backdrop": "blackwood-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "seasons": 3,
+      "description": "A forester returns to the valley she left, where the trees have started growing in rows nobody planted.",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "The Rows",
+          "description": "Saplings appear overnight in perfect lines across the clearing.",
+          "runtime_mins": 55
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "Survey",
+          "description": "The land registry has no record of the oldest stand of trees.",
+          "runtime_mins": 53
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "Night Work",
+          "description": "Someone is tending the forest after dark, and leaving tools behind.",
+          "runtime_mins": 56
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "Root and Branch",
+          "description": "A storm exposes what the roots have been holding.",
+          "runtime_mins": 58
+        }
+      ]
+    },
+    {
+      "id": "sample:the-boathouse",
+      "slug": "the-boathouse",
+      "title": "The Boathouse",
+      "kind": "series",
+      "year": 2024,
+      "genres": [
+        "Drama"
+      ],
+      "shelf": "series-to-begin",
+      "poster": "the-boathouse-poster.jpg",
+      "backdrop": "the-boathouse-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "seasons": 2,
+      "description": "Three generations share one boathouse, two boats, and a summer that keeps reopening old arguments.",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "Launch Day",
+          "description": "The old boat goes back in the water, against everyone's advice.",
+          "runtime_mins": 48
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "Low Water",
+          "description": "A drought strands the harbour and every grudge in it.",
+          "runtime_mins": 47
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "The Regatta",
+          "description": "Father and daughter race the same course in different boats.",
+          "runtime_mins": 50
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "Winterising",
+          "description": "Closing the boathouse means deciding whose it is.",
+          "runtime_mins": 49
+        }
+      ]
+    },
+    {
+      "id": "sample:cut-to-midnight",
+      "slug": "cut-to-midnight",
+      "title": "Cut to Midnight",
+      "kind": "series",
+      "year": 2025,
+      "genres": [
+        "Crime"
+      ],
+      "shelf": "series-to-begin",
+      "poster": "cut-to-midnight-poster.jpg",
+      "backdrop": "cut-to-midnight-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "seasons": 1,
+      "description": "A late-night film editor notices the same stranger in the background of footage from three different decades.",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "Background",
+          "description": "The stranger appears in a crowd shot from 1987, unchanged.",
+          "runtime_mins": 51
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "Continuity",
+          "description": "Every print of the film has one frame that should not exist.",
+          "runtime_mins": 50
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "The Cutting Room",
+          "description": "Someone has been editing her edits overnight.",
+          "runtime_mins": 53
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "Midnight Print",
+          "description": "The only complete copy screens once, to an audience of one.",
+          "runtime_mins": 54
+        }
+      ]
+    },
+    {
+      "id": "sample:undercroft",
+      "slug": "undercroft",
+      "title": "Undercroft",
+      "kind": "series",
+      "year": 2024,
+      "genres": [
+        "Mystery"
+      ],
+      "shelf": "series-to-begin",
+      "poster": "undercroft-poster.jpg",
+      "backdrop": "undercroft-backdrop.jpg",
+      "backdrop_size": [
+        1920,
+        1080
+      ],
+      "poster_size": [
+        418,
+        636
+      ],
+      "seasons": 2,
+      "description": "Beneath a cathedral city, a restorer maps tunnels the archives insist were filled in a century ago.",
+      "episodes": [
+        {
+          "season": 1,
+          "episode": 1,
+          "title": "The Filled Door",
+          "description": "Fresh mortar in a wall the plans call solid.",
+          "runtime_mins": 52
+        },
+        {
+          "season": 1,
+          "episode": 2,
+          "title": "Water Table",
+          "description": "The tunnels flood from a source that is not the river.",
+          "runtime_mins": 51
+        },
+        {
+          "season": 1,
+          "episode": 3,
+          "title": "Bell Metal",
+          "description": "A bell with no tower is found buried upright.",
+          "runtime_mins": 54
+        },
+        {
+          "season": 1,
+          "episode": 4,
+          "title": "The Map Room",
+          "description": "Her own survey comes back annotated in another hand.",
+          "runtime_mins": 55
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+.page { position: absolute; z-index: 50; inset: 0; overflow: hidden; background: #0b0a0c; color: #fff; }
+.page button { border: 0; font: inherit; color: inherit; cursor: pointer; }
+/* The last choice lights the room. */
+.light { position: absolute; inset: 0; overflow: hidden; }
+.light img { position: absolute; inset: -20%; width: 140%; height: 140%; object-fit: cover; filter: blur(90px) saturate(1.5) brightness(.42); }
+.wall { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; padding: 0 clamp(24px, 5vw, 96px) 150px;
+  mask-image: linear-gradient(#0000 0, #000 34px); }
+.top { display: grid; justify-items: center; padding: 34px 0 34px; text-align: center; }
+.top h1 { margin: clamp(26px, 5.5vh, 60px) 0 0; font-size: clamp(42px, 5.4vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.top p { margin: 14px 0 0; color: #ffffffc4; font-size: 17px; font-weight: 450; }
+.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(124px, 11.5vw, 190px), 1fr)); gap: clamp(12px, 1.3vw, 22px); max-width: 1720px; margin: 0 auto; }
+.page .poster { position: relative; aspect-ratio: 2 / 3; padding: 0; border-radius: 16px; background: #ffffff0d; animation: rise 700ms cubic-bezier(.22, 1, .36, 1) var(--late) both; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; transition: opacity 420ms ease, filter 320ms ease; }
+.poster img[data-loaded] { opacity: 1; }
+.posters[data-any="true"] .poster[aria-pressed="false"]:not(:hover, :focus-visible) img { filter: brightness(.62); }
+.poster::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1c; transition: box-shadow 260ms ease; pointer-events: none; }
+.poster[aria-pressed="true"]::after { box-shadow: 0 0 0 3px #fff, 0 18px 46px #000a; }
+.page :focus-visible { outline: 3px solid #ffcf8a; outline-offset: 5px; }
+.mark { position: absolute; right: 10px; bottom: 10px; isolation: isolate; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; }
+.empty { margin: 12vh 0 0; text-align: center; color: #ffffffb0; font-size: 16px; }
+
+.dock { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; isolation: isolate; display: flex; align-items: center; gap: 8px; width: min(560px, calc(100% - 32px)); height: 72px; padding: 0 10px 0 16px; border-radius: 36px;
+ animation: riseDock 760ms cubic-bezier(.22, 1, .36, 1) 300ms both; }
+.fan { display: flex; min-width: 0; }
+.fan img { width: 32px; height: 48px; object-fit: cover; border-radius: 7px; box-shadow: 0 2px 10px #000a; }
+.fan img + img { margin-left: -12px; }
+.count { flex: 1; min-width: 0; padding-left: 6px; font-size: 15px; font-weight: 550; text-shadow: 0 1px 3px #000a; }
+.page .skip, .page .go { flex: none; height: 52px; border-radius: 26px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; transition: background 160ms ease, color 160ms ease, transform 300ms var(--ease-out); }
+.page .skip { padding: 0 20px; background: none; text-shadow: 0 1px 3px #000a; }
+.skip:hover { background: #ffffff1f; }
+.page .go { padding: 0 30px; background: #fff; color: #101012; }
+.page .go:disabled { background: #ffffff2e; color: #ffffff9c; cursor: default; }
+:is(.skip, .go):active:not(:disabled) { transform: scale(.96); }
+.page[data-reduced="true"] :is(.poster, .dock) { animation: none; }
+@keyframes rise { from { opacity: 0; translate: 0 34px; } }
+@keyframes riseDock { from { translate: -50% 130px; } }
+@media (max-width: 620px) { .fan { display: none; } }

@@ -1,0 +1,55 @@
+[package]
+name = "lighthouse-tauri"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+authors = ["Haruo4204"]
+publish = false
+description = "Thin Tauri 2 shell for Lighthouse"
+
+[lib]
+name = "lighthouse_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "lighthouse"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+futures = "0.3"
+librqbit = { package = "streamforge-librqbit", version = "=9.1.1", default-features = false, features = ["rust-tls", "disable-upload"] }
+librqbit-core = { package = "streamforge-librqbit-core", version = "=9.1.1", default-features = false }
+tempfile = "3"
+tokio-util = { version = "0.7", features = ["rt"] }
+base64 = "0.22"
+lighthouse-core = { workspace = true }
+lighthouse-db = { workspace = true }
+lighthouse-addon = { workspace = true }
+lighthouse-metadata = { path = "../crates/lighthouse-metadata" }
+lighthouse-player = { path = "../crates/lighthouse-player", features = ["libmpv"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { version = "2", features = ["unstable"] }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "net"] }
+tracing = { workspace = true }
+ts-rs = "10"
+url = { workspace = true }
+uuid = { workspace = true }
+tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_LibraryLoader", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+reqwest = { workspace = true }

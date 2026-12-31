@@ -1,0 +1,28 @@
+[package]
+name = "lighthouse-player"
+description = "Headless player state machine, stream gate, and feature-flagged libmpv boundary for Lighthouse"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Real libmpv dynamic loading. Off by default: the default build adds
+# zero external dependencies beyond crates already in the workspace
+# (lighthouse-core, lighthouse-addon, url). `libloading` 0.8.9 is already in
+# Cargo.lock as a transitive dependency (ISC, already in deny.toml's
+# allowlist); enabling this feature only promotes it to a direct,
+# optional dependency of this crate. See docs/PLAYER_SPIKE.md.
+libmpv = ["dep:libloading"]
+
+[dependencies]
+lighthouse-core.workspace = true
+lighthouse-addon.workspace = true
+url.workspace = true
+libloading = { version = "0.8", optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true

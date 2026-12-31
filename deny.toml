@@ -1,0 +1,128 @@
+# cargo-deny policy for Lighthouse.
+#
+# Own code is MIT (workspace Cargo.toml); the shipped
+# binary must therefore contain no GPL/AGPL code. libmpv is NOT a Cargo
+# dependency and is not covered here — see docs/LICENSING.md (official
+# mpv v0.42.0 LGPLv3 DLL, dynamically loaded, replaceable).
+#
+# Run: cargo deny check   (advisories bans licenses sources)
+# Executed 2026-12-28 with cargo-deny 0.22.3 after the post-W1b
+# (c0dd63a) rusqlite 0.32.1 -> 0.41.1 / libsqlite3-sys 0.30.1 ->
+# 0.39.1 bump: advisories/bans/licenses/sources all PASS.
+# RUSTSEC-2026-0459 (libsqlite3-sys bundled SQLite < 3.54, via
+# rusqlite 0.32.1) is cleared by the bump; no ignore was added for
+# it. Warnings only: 7 duplicate-version names, workspace path-dep
+# wildcards (below), and license exceptions not encountered on the
+# Windows graph.
+# Schema note: cargo-deny 0.22 removed vulnerability/notice/copyleft/
+# unlicensed/licenses.deny keys (allowlist-only, fail-closed) and made
+# unmaintained/unsound a scope ("all"), not a lint level. Pin the tool
+# version in CI to match this file. Treat any failure as a finding,
+# never as a reason to widen the allowlist silently.
+
+[graph]
+# Scope is consciously the SHIPPED graph only (Windows x64), not the
+# whole 687-package lockfile: other-platform crates (macOS/Linux/wasm)
+# do not ship and are not licence-checked here. Verified 2026-12-28
+# that widening targets surfaces non-shipping findings (cbindgen
+# MPL-2.0 build-dep on macOS, zbus advisories on Linux). If a
+# non-Windows build is ever distributed, widen this list in the same
+# change and re-triage everything it surfaces.
+# all-features = true checks a superset of the release feature set
+# (libmpv's libloading ISC and dev-fake-player, which adds no deps, are
+# both included). It does NOT prove dev-fake-player is off in a
+# release exe — that guard belongs in packaging/CI.
+targets = [
+    { triple = "x86_64-pc-windows-msvc" },
+]
+all-features = true
+no-default-features = false
+
+[advisories]
+# RUSTSEC database. Vulnerabilities, unmaintained and unsound all fail
+# by default in cargo-deny 0.22; triage via dated ignore entries with
+# reasons, never blanket suppression.
+unmaintained = "all"
+unsound = "all"
+ignore = []
+
+[licenses]
+# Permissive licenses present in the shipped graph. Anything not
+# listed (incl. every GPL/AGPL/LGPL/MPL requirement) fails closed.
+# An OR expression passes if satisfiable from this list, e.g.
+# self_cell "Apache-2.0 OR GPL-2.0-only" is used under Apache-2.0
+# (it is not in the Windows graph anyway).
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unlicense",
+    "CC0-1.0",
+    "BSL-1.0",
+    # ICU4X data/code crates pulled in via GPUI's text stack.
+    "Unicode-3.0",
+    # webpki-roots (Mozilla root list data).
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.9
+# Per-crate exceptions, each with a reason. MPL-2.0 is file-level
+# copyleft: acceptable only unmodified, with notices, never as a
+# blanket allow. Both MPL crates are currently outside the Windows
+# graph (cargo-deny warns "exception not encountered" — expected);
+# they become live obligations if macOS/Linux builds ship.
+# The MIT entries are our own workspace crates:
+# [licenses.private] alone does not exempt them while members lack
+# effective publish = false, so they are named explicitly,
+# version-pinned. workspace.package now defines publish = false, but
+# Cargo inheritance is opt-in: each member still needs
+# `publish.workspace = true` in its own Cargo.toml (pending
+# per-crate) before these entries can be dropped.
+exceptions = [
+    { allow = ["MPL-2.0"], name = "dwrote", version = "0.11.5" },
+    { allow = ["MPL-2.0"], name = "option-ext", version = "0.2.0" },
+    # Through Tauri; used unmodified.
+    { allow = ["MPL-2.0"], name = "cssparser", version = "0.38.0" },
+    { allow = ["MPL-2.0"], name = "cssparser-macros", version = "0.7.1" },
+    { allow = ["MPL-2.0"], name = "dtoa-short", version = "0.3.5" },
+    { allow = ["MPL-2.0"], name = "selectors", version = "0.41.0" },
+    { allow = ["MIT"], name = "lighthouse-addon", version = "0.1.0" },
+    { allow = ["MIT"], name = "lighthouse-core", version = "0.1.0" },
+    { allow = ["MIT"], name = "lighthouse-db", version = "0.1.0" },
+    { allow = ["MIT"], name = "lighthouse-metadata", version = "0.1.0" },
+    { allow = ["MIT"], name = "lighthouse-player", version = "0.1.0" },
+    { allow = ["MIT"], name = "lighthouse-tauri", version = "0.1.0" },
+]
+
+[licenses.private]
+ignore = true
+registries = []
+
+[bans]
+# Duplicate versions are a size/maintenance smell, not an automatic
+# failure; warn so they stay visible (7 names in the Windows graph).
+multiple-versions = "warn"
+# Wildcards warn, not deny: every current hit is a workspace-internal
+# path dependency, and allow-wildcard-paths does not apply while the
+# workspace crates lack effective publish = false (cargo-deny treats
+# them as public; workspace.package defines it, member inheritance
+# via `publish.workspace = true` is still pending per-crate).
+# Re-tighten to "deny" once every member inherits it; until then a
+# registry wildcard would still show up as a warning here.
+wildcards = "warn"
+allow-wildcard-paths = true
+highlight = "all"
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+# crates.io only. No git dependencies, no alternate registries.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

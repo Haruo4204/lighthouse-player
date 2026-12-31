@@ -1,0 +1,28 @@
+# Third-Party Notices — Lighthouse
+
+Generated from Cargo.lock for the shipped x86_64-pc-windows-msvc
+graph (all features), from the interface packages in ui/, and from the
+bundled fonts and playback library. Do not edit by hand; regenerate
+with node packaging/windows/notices.mjs.
+
+## Overview
+
+{{#each overview}}
+- {{name}} ({{id}}): {{count}} crate(s)
+{{/each}}
+
+## Licence texts
+
+{{#each licenses}}
+### {{name}} ({{id}})
+
+Used by:
+{{#each used_by}}
+- {{crate.name}} {{crate.version}}{{#if crate.repository}} — {{crate.repository}}{{/if}}
+{{/each}}
+
+```
+{{{text}}}
+```
+
+{{/each}}

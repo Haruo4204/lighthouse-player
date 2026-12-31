@@ -76,11 +76,41 @@ The order below is a setup priority. Playback depends on the type of stream an a
 | 14 | [OpenSubtitles](https://opensubtitles.strem.io/stremio/v1) | Backup subtitles. Stremio lists this as a legacy endpoint. Use v3 first. |
 | 15 | [Public Domain Movies](https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json) | Public-domain film catalog. The add-on delivers movies as torrents. |
 
-## Closed source
+## Build it yourself
 
-The source code isn't public. This page has the program and its description. See [LICENSE](LICENSE).
-The free libraries inside keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-and [the playback library's source](PLAYBACK-SOURCE.md).
+You need 64-bit Windows, [Rust](https://rustup.rs) with the Visual Studio C++ build tools, and Node.js 22 or newer.
+
+```powershell
+npm --prefix ui ci
+npm --prefix ui run build
+cargo build -p lighthouse-tauri --features custom-protocol
+```
+
+The program is then `target/debug/lighthouse.exe`. For playback, `packaging/windows/Get-Libmpv.ps1 -Execute -Download` fetches the
+reviewed `libmpv-2.dll`; put it beside the program. Set `CHEZ_HARUO_CINEMA_SAMPLE=1` to look around with made-up titles.
+
+| | |
+|---|---|
+| Tests | `cargo test --workspace` |
+| Installer | `node packaging/windows/installer.mjs --empty` |
+| Tests that drive the real program | `node tests/desktop/playback.mjs`, see [tests/desktop](tests/desktop/README.md) |
+
+| Folder | What is in it |
+|---|---|
+| `crates/lighthouse-core` | Types and rules, without files or network |
+| `crates/lighthouse-db` | The library in SQLite, migrations and backups |
+| `crates/lighthouse-addon` | The extension protocol and safe fetching |
+| `crates/lighthouse-metadata` | Catalogs, search, details and choosing a source |
+| `crates/lighthouse-player` | Playback with libmpv |
+| `src-tauri` | The desktop program around them |
+| `ui` | The interface |
+
+This is the current source without its earlier history. Some comments mention design notes that aren't published.
+
+## Licence
+
+[MIT](LICENSE). The libraries, fonts and photos inside keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
+[assets/fonts](assets/fonts), [assets/fixtures](assets/fixtures/README.md) and [the playback library's source](PLAYBACK-SOURCE.md).
 
 The films and shows of a person come from Wikidata.
 

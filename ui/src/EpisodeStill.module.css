@@ -1,0 +1,8 @@
+.still, .show { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.still { transition: filter 360ms ease, scale 360ms ease; }
+/* Larger than its frame, so that the blur has no pale edge. */
+.still[data-hidden="true"] { filter: blur(18px) saturate(1.1) brightness(.85); scale: 1.2; }
+.show { filter: brightness(.5) saturate(.85); }
+.show[data-poster="true"] { filter: blur(12px) brightness(.5); scale: 1.15; }
+.number { position: relative; color: #fffffff0; font-size: 30px; font-weight: 600; text-shadow: 0 1px 10px #0009; }
+:root[data-motion="reduced"] .still { transition: none; }
