@@ -15,7 +15,7 @@ A media center for Windows with its own player. No account, no Lighthouse server
 
 ![Home](docs/page/home.png)
 
-**Home** opens on something good, with what you were watching right below it. It learns what you like
+**Home** highlights a film and puts your movie shelves within reach. It learns what you like
 from what you watch, and that stays on your computer.
 
 ## Download
@@ -40,6 +40,8 @@ Everything in one place: your list, what you finished, what you didn't, collecti
 |---|---|
 | ![Search results](docs/page/search.png) | ![Details](docs/page/details.png) |
 | **Search** asks every catalog at once. Look for a title, an actor or a director. | **Details** has one big Play button. Save a title for later or mark it as watched. |
+
+<sub>Demo catalog shown in screenshots. Film artwork via [Cinemeta](https://v3-cinemeta.strem.io/manifest.json) and MetaHub belongs to its respective rights holders.</sub>
 
 ### Extensions
 
