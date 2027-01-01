@@ -56,6 +56,7 @@ if (release) {
   const key = path.resolve(need("TAURI_SIGNING_PRIVATE_KEY_PATH"));
   if (!fs.existsSync(key)) stop("The private signing key was not found.");
   if (!path.relative(root, key).startsWith("..") && !path.isAbsolute(path.relative(root, key))) stop("The private signing key must be kept outside this repository.");
+  env.TAURI_SIGNING_PRIVATE_KEY = fs.readFileSync(key, "utf8").trim();
 } else {
   // Never by accident: without a full release setup there is no update channel.
   for (const name of ["LIGHTHOUSE_UPDATE_ENDPOINT", "LIGHTHOUSE_UPDATE_KEY"]) delete env[name];
@@ -89,13 +90,16 @@ if (!homes.some((home) => home.includes(" "))) {
 
 run("npm.cmd", ["--prefix", "ui", "run", "build"], { shell: true });
 let config = path.join(here, "installer.conf.json");
-if (upstreamEngine) {
-  const upstream = JSON.parse(fs.readFileSync(config, "utf8"));
-  delete upstream.bundle.resources["../packaging/windows/out/libmpv/libmpv-2.dll"];
-  upstream.bundle.windows.nsis.installerHooks = "../packaging/windows/installer/upstream.nsh";
-  config = path.join(here, "out", "installer-upstream.conf.json");
+if (release) {
+  const bundleConfig = JSON.parse(fs.readFileSync(config, "utf8"));
+  bundleConfig.plugins = { updater: { pubkey: env.LIGHTHOUSE_UPDATE_KEY } };
+  if (upstreamEngine) {
+    delete bundleConfig.bundle.resources["../packaging/windows/out/libmpv/libmpv-2.dll"];
+    bundleConfig.bundle.windows.nsis.installerHooks = "../packaging/windows/installer/upstream.nsh";
+  }
+  config = path.join(here, "out", "installer-release.conf.json");
   fs.mkdirSync(path.dirname(config), { recursive: true });
-  fs.writeFileSync(config, JSON.stringify(upstream));
+  fs.writeFileSync(config, JSON.stringify(bundleConfig));
 }
 const signing = JSON.stringify({ bundle: { createUpdaterArtifacts: release } });
 run("npx", ["--yes", "@tauri-apps/cli@2.13.1", "build", "--ci", "--features", "custom-protocol", "--config", config,

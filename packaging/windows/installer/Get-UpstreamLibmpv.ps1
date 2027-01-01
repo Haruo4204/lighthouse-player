@@ -4,19 +4,46 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ProgressPreference = 'SilentlyContinue'
+function Get-Sha256([string] $Path) {
+    $input = [IO.File]::OpenRead($Path)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        [BitConverter]::ToString($sha256.ComputeHash($input)).Replace('-', '')
+    }
+    finally {
+        $sha256.Dispose()
+        $input.Dispose()
+    }
+}
 try {
     $pin = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'libmpv-provenance.json') -Raw | ConvertFrom-Json
     $output = Join-Path $Stage 'libmpv-2.dll'
     if ((Test-Path -LiteralPath $InstalledDll -PathType Leaf) -and
-        (Get-FileHash -LiteralPath $InstalledDll -Algorithm SHA256).Hash -eq $pin.dll_sha256) {
+        (Get-Sha256 $InstalledDll) -eq $pin.dll_sha256) {
         Copy-Item -LiteralPath $InstalledDll -Destination $output
     }
     else {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $archive = Join-Path $Stage 'upstream-libmpv.zip'
-        Invoke-WebRequest -Uri $pin.download_url -OutFile $archive -UseBasicParsing -TimeoutSec 180
-        if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $pin.archive_sha256) {
+        $request = [Net.WebRequest]::Create($pin.download_url)
+        $request.Timeout = 180000
+        $request.ReadWriteTimeout = 180000
+        $response = $request.GetResponse()
+        try {
+            $download = $response.GetResponseStream()
+            $file = [IO.File]::Create($archive)
+            try {
+                $download.CopyTo($file)
+            }
+            finally {
+                $file.Dispose()
+                $download.Dispose()
+            }
+        }
+        finally {
+            $response.Dispose()
+        }
+        if ((Get-Sha256 $archive) -ne $pin.archive_sha256) {
             throw 'The upstream playback archive checksum did not match.'
         }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -30,7 +57,7 @@ try {
             $zip.Dispose()
         }
     }
-    if ((Get-FileHash -LiteralPath $output -Algorithm SHA256).Hash -ne $pin.dll_sha256) {
+    if ((Get-Sha256 $output) -ne $pin.dll_sha256) {
         throw 'The playback library checksum did not match.'
     }
 }

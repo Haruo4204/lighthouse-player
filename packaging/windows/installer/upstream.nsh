@@ -10,6 +10,9 @@
   Pop $0
   Pop $1
   ${If} $0 != "0"
+    FileOpen $2 "$TEMP\Lighthouse-libmpv-install.log" w
+    FileWrite $2 "Playback library setup failed ($0): $1$\r$\n"
+    FileClose $2
     MessageBox MB_ICONSTOP|MB_OK "Lighthouse could not download or verify the playback library. Check your connection and try again." /SD IDOK
     SetErrorLevel 1
     Abort
