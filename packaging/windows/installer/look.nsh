@@ -454,6 +454,12 @@ FunctionEnd
 
 ; The library is not where Tauri expects an app's data.
 !macro NSIS_HOOK_POSTUNINSTALL
+  !ifdef LIGHTHOUSE_UPSTREAM_ENGINE
+    ${If} $UpdateMode <> 1
+      Delete "$INSTDIR\libmpv-2.dll"
+      RMDir "$INSTDIR"
+    ${EndIf}
+  !endif
   SetAutoClose true
   ${If} $DeleteAppDataCheckboxState = 1
   ${AndIf} $UpdateMode <> 1

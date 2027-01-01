@@ -2,15 +2,15 @@
 
 Start with a single stream provider. Open its setup page, choose your options, then copy the generated manifest URL into **Settings → Extensions**. If the provider offers a direct manifest, you can paste that URL as-is. Keep configured manifest URLs private when they contain service credentials.
 
-## In development
+## In Lighthouse 0.2.0
 
-The development branch adds this ranked list to **Extensions**. **Enable** previews a ready-to-install manifest. **Setup** opens the provider’s configuration page. After you enable a stream provider, **Play** tries eligible sources in priority order and can switch if the first source fails to start. These changes are pending a packaged release.
+The **Extensions** page lists these add-ons. **Enable** previews a ready-to-install manifest. **Setup** opens the provider’s configuration page. After you enable a stream provider, **Play** tries eligible sources in priority order and can switch if the first source fails to start.
 
 Windows testing confirmed live Torrentio playback with Blender’s *Big Buck Bunny* and automatic recovery from a deliberately broken HTTPS source to a working stream. Streaming availability varies by provider, configuration, and title. Comet returned HTTP 403 for the test title and MediaFusion and Peerflix returned no streams for it. Public Domain Movies returned a source for *The Kid*, but playback did not start in that test. The hosted TMDB add-on manifest timed out.
 
 ### Direct playback presets
 
-Eligible HTTPS streams from these presets get the first playback attempt. If the first source fails to start, **Play** can automatically try another eligible source. The presets are in development and are pending a packaged release.
+Eligible HTTPS streams from these presets get the first playback attempt. If the first source fails to start, **Play** can automatically try another eligible source.
 
 | Add-on | Setup |
 | --- | --- |
@@ -20,7 +20,7 @@ Eligible HTTPS streams from these presets get the first playback attempt. If the
 
 Windows testing confirmed live Internet Archive playback of Blender’s *Big Buck Bunny*. With a deliberately broken HTTPS stream assigned to each of the three presets, the player automatically switched to a working backup and playback advanced. Live playback through a configured Jellyfin server or StremThru account was outside that test.
 
-### Recommended setup order for 0.1.0
+### Ranked add-ons
 
 | Priority | Add-on | Purpose and setup |
 | --- | --- | --- |
