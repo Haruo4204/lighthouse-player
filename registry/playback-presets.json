@@ -1,0 +1,208 @@
+[
+  {
+    "id": "com.stremio.torrentio.addon",
+    "name": "Torrentio",
+    "setup": "https://torrentio.strem.fun/configure",
+    "description": "Enable for peer playback, or configure your preferred providers.",
+    "publicManifest": "https://torrentio.strem.fun/manifest.json",
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "comet.elfhosted.com",
+    "name": "Comet",
+    "setup": "https://comet.elfhosted.com/configure",
+    "description": "Enable the public instance or configure your playback service.",
+    "publicManifest": "https://comet.elfhosted.com/manifest.json",
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "stremio.addons.mediafusion|elfhosted",
+    "name": "MediaFusion",
+    "setup": "https://mediafusion.elfhosted.com/configure",
+    "description": "Enable the public instance or configure your playback options.",
+    "publicManifest": "https://mediafusion.elfhosted.com/manifest.json",
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "aiostreams",
+    "name": "AIOStreams",
+    "setup": "https://aiostreams.org/configuration/setup/",
+    "description": "Choose an instance and its providers, then paste the configured manifest.",
+    "publicManifest": null,
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "knightcrawler",
+    "name": "KnightCrawler",
+    "setup": "https://github.com/knightcrawler-stremio/knightcrawler",
+    "description": "Set up an instance and paste its manifest. Upstream documents a debrid service.",
+    "publicManifest": null,
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "knaben",
+    "name": "Knaben",
+    "setup": "https://github.com/selmi2/stremio-knaben",
+    "description": "Set up a Knaben instance and paste its manifest.",
+    "publicManifest": null,
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "com.keopps.peerflix",
+    "name": "Peerflix",
+    "setup": "https://addon.peerflix.mov/",
+    "description": "Enable Spanish-language peer sources, or configure the full add-on.",
+    "publicManifest": "https://peerflix.mov/manifest.json",
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "aiometadata",
+    "name": "AIOMetadata",
+    "setup": "https://docs.elfhosted.com/app/aiometadata/",
+    "description": "Choose your metadata sources and paste the configured manifest.",
+    "publicManifest": null,
+    "provides": [
+      "catalog",
+      "meta"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "tmdb-addon",
+    "name": "The Movie Database Addon",
+    "setup": "https://github.com/mrcanelas/tmdb-addon",
+    "description": "Movie and series catalogs and metadata. Data by TMDB; this product uses the TMDB API but is not endorsed or certified by TMDB.",
+    "publicManifest": "https://94c8cb9f702d-tmdb-addon.baby-beamup.club/manifest.json",
+    "provides": [
+      "catalog",
+      "meta",
+      "search"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "pw.ers.netflix-catalog",
+    "name": "Streaming Catalogs",
+    "setup": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json",
+    "description": "Browse catalogs by streaming service.",
+    "publicManifest": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json",
+    "provides": [
+      "catalog"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "tmdb-discover-plus",
+    "name": "TMDB Discover+",
+    "setup": "https://tmdb-discover-plus.elfhosted.com/",
+    "description": "Use a TMDB API key to create catalogs, then paste the configured manifest.",
+    "publicManifest": null,
+    "provides": [
+      "catalog",
+      "meta"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "community.anime.kitsu",
+    "name": "Anime Kitsu",
+    "setup": "https://anime-kitsu.strem.fun/manifest.json",
+    "description": "Anime catalogs and metadata from Kitsu.",
+    "publicManifest": "https://anime-kitsu.strem.fun/manifest.json",
+    "provides": [
+      "catalog",
+      "meta"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "org.stremio.opensubtitlesv3",
+    "name": "OpenSubtitles v3",
+    "setup": "https://opensubtitles-v3.strem.io/",
+    "description": "Multilingual subtitles.",
+    "publicManifest": "https://opensubtitles-v3.strem.io/manifest.json",
+    "provides": [
+      "subtitles"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "org.stremio.opensubtitles",
+    "name": "OpenSubtitles",
+    "setup": "https://opensubtitles.strem.io/stremio/v1",
+    "description": "Legacy backup. Use v3 first. A compatible manifest is required.",
+    "publicManifest": null,
+    "provides": [
+      "subtitles"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "org.stremio.pubdomainmovies",
+    "name": "Public Domain Movies",
+    "setup": "https://github.com/Stremio/stremio-official-addons",
+    "description": "Browse public-domain films with peer playback.",
+    "publicManifest": "https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json",
+    "provides": [
+      "catalog",
+      "stream"
+    ],
+    "preferDirect": false
+  },
+  {
+    "id": "org.example.archivemoviesearch",
+    "name": "Internet Archive Movies & Shows",
+    "setup": "https://archive-addon.onrender.com/",
+    "description": "Direct video links for matching Internet Archive titles. Enable alongside a catalog add-on.",
+    "publicManifest": "https://archive-addon.onrender.com/manifest.json",
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": true
+  },
+  {
+    "id": "community.stremiojellyfin",
+    "name": "Jellyfin",
+    "setup": "https://github.com/akarazniewicz/stremio-jellyfin",
+    "description": "Connect a Jellyfin server and install its generated manifest to play from your own library.",
+    "publicManifest": null,
+    "provides": [
+      "catalog",
+      "meta",
+      "stream"
+    ],
+    "preferDirect": true
+  },
+  {
+    "id": "com.elfhosted.stremthru.store",
+    "name": "StremThru Store",
+    "setup": "https://stremthru.elfhosted.com/stremio/store",
+    "description": "Choose your existing storage service, then paste the configured manifest to play files from your account.",
+    "publicManifest": null,
+    "provides": [
+      "stream"
+    ],
+    "preferDirect": true
+  }
+]
