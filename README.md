@@ -55,6 +55,8 @@ Lighthouse starts empty. You choose where titles, streams and subtitles come fro
 
 It follows the open Stremio add-on protocol. [Which add-ons to start with](docs/ADD-ONS.md)
 
+The development build adds direct playback presets with automatic fallback. [See what was tested](docs/ADD-ONS.md#direct-playback-presets).
+
 ### Player
 
 Subtitles, audio tracks, playback speed, episodes, and it carries on where you stopped.
