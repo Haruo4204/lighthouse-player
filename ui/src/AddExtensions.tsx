@@ -7,4 +7,4 @@ export function useNoExtensions() {
   return useQuery({ queryKey: ["extensions"], queryFn: () => invoke<ExtensionCatalog>("extensions_list") }).data?.installed.length === 0;
 }
 
-export const addExtensionsNote = "Films and shows come from extensions, and you choose which ones. Add one to begin.";
+export const addExtensionsNote = "No extensions are enabled in this profile. You can add or enable one in Settings.";

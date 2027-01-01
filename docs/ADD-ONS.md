@@ -2,7 +2,11 @@
 
 Start with a single stream provider. Open its setup page, choose your options, then copy the generated manifest URL into **Settings → Extensions**. If the provider offers a direct manifest, you can paste that URL as-is. Keep configured manifest URLs private when they contain service credentials.
 
-## In Lighthouse 0.2.0
+## Starter add-ons in Lighthouse 0.2.1
+
+Torrentio, Comet, MediaFusion, Peerflix, Streaming Catalogs, Anime Kitsu, OpenSubtitles v3, Public Domain Movies, and Internet Archive Movies & Shows are already enabled. You can disable or remove them in **Settings → Extensions**. The rest are available as optional presets, and some need your own account or server.
+
+## Playback and setup
 
 The **Extensions** page lists these add-ons. **Enable** previews a ready-to-install manifest. **Setup** opens the provider’s configuration page. After you enable a stream provider, **Play** tries eligible sources in priority order and can switch if the first source fails to start.
 

@@ -1,6 +1,7 @@
 import playbackPresets from "../../registry/playback-presets.json";
 
 interface ExtensionProvider {
+  id?: string;
   name: string;
   setup: string;
   description: string;
