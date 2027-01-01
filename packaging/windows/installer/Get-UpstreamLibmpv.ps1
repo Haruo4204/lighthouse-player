@@ -4,6 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 try {
     $pin = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'libmpv-provenance.json') -Raw | ConvertFrom-Json
     $output = Join-Path $Stage 'libmpv-2.dll'
