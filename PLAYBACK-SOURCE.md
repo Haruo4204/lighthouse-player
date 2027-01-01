@@ -1,8 +1,8 @@
 # Source of the playback library
 
-`libmpv-2.dll` in the installer is the official mpv 0.42.0 LGPL build, unmodified, under the
+The Windows installer obtains `libmpv-2.dll` directly from mpv's official 0.42.0 LGPL release and verifies the ZIP and DLL checksums. The library is unmodified and distributed by mpv under the
 [GNU LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html). You may replace it with your own build:
-it is a separate file in the program's folder.
+it is a separate file in the program's folder. The first install requires internet access. When upgrading, the installer reuses the library if its checksum matches.
 
 | Part | Exact source |
 |---|---|

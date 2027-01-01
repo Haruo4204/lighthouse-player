@@ -2,7 +2,15 @@
 
 Lighthouse updates itself with the Tauri updater (`src-tauri/src/updates.rs`). A build has an update channel only when it was made with one. Development builds and `installer.mjs` without `--release` have none, and Settings says so.
 
-There is no server or website yet. Everything below works with any HTTPS file host.
+The Windows release channel reads [latest.json](https://github.com/Haruo4204/lighthouse-player/releases/latest/download/latest.json) from GitHub Releases.
+
+## Moving from the public 0.1.0 installer
+
+The 0.1.0 installer has no update channel. Users install the first signed
+update-enabled version manually, over the existing install. It must keep the
+same application identifier and data directory. Later versions can use
+**Settings → Updates**. Publish the signed installer and update manifest at
+the configured HTTPS endpoint.
 
 ## How it works
 
@@ -43,10 +51,10 @@ The `.pub` file is public and goes into the build.
 | `LIGHTHOUSE_RELEASE_NOTES` | Optional text file |
 
 ```powershell
-node packaging/windows/installer.mjs --release
+node packaging/windows/installer.mjs --release --public --upstream-engine
 ```
 
-3. Upload the installer from `packaging/windows/out/installer-<version>/` first and `latest.json` last.
+3. Stage the installer, its `.sig`, and `latest.json` from `packaging/windows/out/installer-<version>/` on a draft release. Publish after all files are uploaded and verified. The installer verifies and fetches libmpv directly from its official upstream release when needed.
 
 Changing the address later needs a release that carries the new one, published at the old address. A domain of your own avoids that.
 

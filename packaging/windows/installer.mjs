@@ -23,6 +23,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const release = process.argv.includes("--release");
 const everyone = process.argv.includes("--public");
+const upstreamEngine = process.argv.includes("--upstream-engine");
+if (upstreamEngine && !everyone) throw new Error("--upstream-engine requires --public");
 // Nothing is set up on the first start, and nothing of Stremio's is offered.
 const empty = process.argv.includes("--empty");
 const env = { ...process.env };
@@ -40,9 +42,11 @@ if (version !== cargoVersion) stop(`tauri.conf.json says ${version}, src-tauri/C
 
 const provenance = JSON.parse(fs.readFileSync(path.join(here, "libmpv-provenance.json"), "utf8").replace(/^\uFEFF/, ""));
 const library = path.join(here, "out/libmpv/libmpv-2.dll");
-if (!fs.existsSync(library)) stop("libmpv-2.dll is missing. Run Get-Libmpv.ps1 first.");
-const digest = crypto.createHash("sha256").update(fs.readFileSync(library)).digest("hex");
-if (digest !== provenance.dll_sha256) stop("libmpv-2.dll is not the reviewed build.");
+if (!upstreamEngine) {
+  if (!fs.existsSync(library)) stop("libmpv-2.dll is missing. Run Get-Libmpv.ps1 first.");
+  const digest = crypto.createHash("sha256").update(fs.readFileSync(library)).digest("hex");
+  if (digest !== provenance.dll_sha256) stop("libmpv-2.dll is not the reviewed build.");
+}
 
 let downloads;
 if (release) {
@@ -52,15 +56,17 @@ if (release) {
   const key = path.resolve(need("TAURI_SIGNING_PRIVATE_KEY_PATH"));
   if (!fs.existsSync(key)) stop("The private signing key was not found.");
   if (!path.relative(root, key).startsWith("..") && !path.isAbsolute(path.relative(root, key))) stop("The private signing key must be kept outside this repository.");
+  env.TAURI_SIGNING_PRIVATE_KEY = fs.readFileSync(key, "utf8").trim();
 } else {
   // Never by accident: without a full release setup there is no update channel.
   for (const name of ["LIGHTHOUSE_UPDATE_ENDPOINT", "LIGHTHOUSE_UPDATE_KEY"]) delete env[name];
 }
 if (everyone) {
   if (!release) stop("--public needs --release.");
-  https("LIGHTHOUSE_TMDB_GATEWAY");
-  https("LIGHTHOUSE_OPENSUBTITLES_GATEWAY");
-  if (!provenance.corresponding_source?.bundle_url_same_host_as_binary) {
+  for (const gateway of ["LIGHTHOUSE_TMDB_GATEWAY", "LIGHTHOUSE_OPENSUBTITLES_GATEWAY"]) {
+    if (env[gateway] || !upstreamEngine) https(gateway);
+  }
+  if (!upstreamEngine && !provenance.corresponding_source?.bundle_url_same_host_as_binary) {
     stop("The source code that belongs to libmpv-2.dll has no address in libmpv-provenance.json yet. The LGPL requires it.");
   }
   env.LIGHTHOUSE_PUBLIC_RELEASE = "1";
@@ -83,7 +89,18 @@ if (!homes.some((home) => home.includes(" "))) {
 }
 
 run("npm.cmd", ["--prefix", "ui", "run", "build"], { shell: true });
-const config = path.join(here, "installer.conf.json");
+let config = path.join(here, "installer.conf.json");
+if (release) {
+  const bundleConfig = JSON.parse(fs.readFileSync(config, "utf8"));
+  bundleConfig.plugins = { updater: { pubkey: env.LIGHTHOUSE_UPDATE_KEY } };
+  if (upstreamEngine) {
+    delete bundleConfig.bundle.resources["../packaging/windows/out/libmpv/libmpv-2.dll"];
+    bundleConfig.bundle.windows.nsis.installerHooks = "../packaging/windows/installer/upstream.nsh";
+  }
+  config = path.join(here, "out", "installer-release.conf.json");
+  fs.mkdirSync(path.dirname(config), { recursive: true });
+  fs.writeFileSync(config, JSON.stringify(bundleConfig));
+}
 const signing = JSON.stringify({ bundle: { createUpdaterArtifacts: release } });
 run("npx", ["--yes", "@tauri-apps/cli@2.13.1", "build", "--ci", "--features", "custom-protocol", "--config", config,
   "--config", `"${signing.replaceAll('"', '\\"')}"`, "--", "--locked"], { shell: true });
@@ -99,7 +116,9 @@ const out = path.join(here, "out", `installer-${version}${empty ? "-empty" : ""}
 fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(path.join(made, name), path.join(out, name));
 if (release) {
-  const signature = fs.readFileSync(path.join(made, `${name}.sig`), "utf8").trim();
+  const signaturePath = path.join(made, `${name}.sig`);
+  fs.copyFileSync(signaturePath, path.join(out, `${name}.sig`));
+  const signature = fs.readFileSync(signaturePath, "utf8").trim();
   const notes = env.LIGHTHOUSE_RELEASE_NOTES ? fs.readFileSync(env.LIGHTHOUSE_RELEASE_NOTES, "utf8").trim() : "";
   fs.writeFileSync(path.join(out, "latest.json"), `${JSON.stringify({ version, notes, pub_date: new Date().toISOString(),
     platforms: { "windows-x86_64": { signature, url: `${downloads}/${encodeURIComponent(name)}` } } }, null, 2)}\n`);

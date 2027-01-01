@@ -389,6 +389,30 @@ fn stream_plan(
     }
 }
 
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PlaybackPreset {
+    id: String,
+    provides: Vec<String>,
+    prefer_direct: bool,
+}
+
+fn source_priority<'a>(ids: impl IntoIterator<Item = &'a str>, https: bool) -> (bool, usize) {
+    static PRESETS: std::sync::LazyLock<Vec<PlaybackPreset>> = std::sync::LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../registry/playback-presets.json"))
+            .expect("valid bundled playback presets")
+    });
+    ids.into_iter()
+        .filter_map(|id| {
+            PRESETS.iter().enumerate().find(|(_, preset)| {
+                preset.id == id && preset.provides.iter().any(|resource| resource == "stream")
+            })
+        })
+        .map(|(index, preset)| (!(https && preset.prefer_direct), index))
+        .min()
+        .unwrap_or((true, usize::MAX))
+}
+
 /// Everything in a report that can be played, best first.
 async fn playable(
     state: &AppState,
@@ -398,9 +422,16 @@ async fn playable(
     episode: Option<(u32, u32)>,
 ) -> Vec<Found> {
     let subtitles = subtitle_request(request.kind, &request.external_id, item);
-    let mut found: Vec<Found> = report
-        .streams
-        .iter()
+    let mut direct: Vec<_> = report.streams.iter().collect();
+    direct.sort_by_key(|stream| {
+        source_priority(
+            std::iter::once(stream.addon_id.as_str())
+                .chain(stream.also_from.iter().map(String::as_str)),
+            stream.url.scheme() == "https",
+        )
+    });
+    let mut found: Vec<Found> = direct
+        .into_iter()
         .filter_map(|stream| {
             let gate = GatedStream::from_stream(
                 &stream.to_addon_stream(),
@@ -421,7 +452,9 @@ async fn playable(
     }
     if let Some(host) = torrent_host(state).await {
         let room = MAX_SOURCES - found.len();
-        found.extend(report.torrents.iter().take(room).map(|source| Found {
+        let mut peers: Vec<_> = report.torrents.iter().collect();
+        peers.sort_by_key(|source| source_priority([source.addon_id.as_str()], false));
+        found.extend(peers.into_iter().take(room).map(|source| Found {
             source: VideoSource::Torrent(host.clone(), source.clone(), episode),
             title: "Video".into(),
             quality: source.resolution,
@@ -968,7 +1001,23 @@ pub(crate) async fn autoplay(app: AppHandle, session: Uuid, card: Uuid, episode:
 
 #[cfg(test)]
 mod tests {
-    use super::playable_id;
+    use super::{playable_id, source_priority};
+
+    #[test]
+    fn curated_https_sources_lead_and_other_providers_keep_their_order() {
+        let torrentio = source_priority(["com.stremio.torrentio.addon"], false);
+        let comet = source_priority(["comet.elfhosted.com"], true);
+        assert!(torrentio < comet);
+        for id in [
+            "org.example.archivemoviesearch",
+            "community.stremiojellyfin",
+            "com.elfhosted.stremthru.store",
+        ] {
+            assert!(source_priority([id], true) < torrentio);
+            assert!(source_priority([id], false) > torrentio);
+        }
+        assert!(source_priority(["org.stremio.opensubtitlesv3"], true) > comet);
+    }
 
     #[test]
     fn episodes_use_the_shared_id_only_when_numbering_matches() {

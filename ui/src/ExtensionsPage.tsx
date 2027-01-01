@@ -107,13 +107,15 @@ export function ExtensionsPage() {
         <button className={look.button} data-primary="true" disabled={pending || !address.trim()}>Add</button></form></div>
       {extensionProviders.map((provider) => <div key={provider.name} className={look.row}>
         <div className={look.text}>{provider.name}<small>{provider.description}</small></div>
-        {provider.publicManifest
-          ? <button type="button" className={look.button} disabled={pending} onClick={() => start("extension_preview", { address: provider.publicManifest })}>Add</button>
-          : <button type="button" className={look.button} title={provider.setup} onClick={() => {
+        <div className={look.buttons}>
+          {provider.publicManifest && <button type="button" className={look.button} disabled={pending}
+            onClick={() => start("extension_preview", { address: provider.publicManifest })}>Add</button>}
+          {provider.setup !== provider.publicManifest && <button type="button" className={look.button} title={provider.setup} onClick={() => {
               void navigator.clipboard.writeText(provider.setup)
                 .then(() => { setCopied(provider.name); manifestField.current?.focus({ preventScroll: true }); })
                 .catch(() => setNotice("Could not copy the setup address."));
             }}>{copied === provider.name ? "Copied" : "Copy setup address"}</button>}
+        </div>
       </div>)}
     </div></section>
     <p className={look.note}>Peer-to-peer sources connect directly to other people during playback, who can see your internet address.</p>

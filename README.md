@@ -23,6 +23,8 @@ from what you watch, and that stays on your computer.
 **[Get the newest version](https://github.com/Haruo4204/lighthouse-player/releases/latest)** for 64-bit Windows 10 or 11.
 It installs for you only, without an administrator.
 
+If you use v0.1.0, close Lighthouse and install the new version over it. Future signed releases appear under **Settings → Updates**. [How updates work](docs/UPDATES.md)
+
 The installer isn't code-signed, so Windows may say the publisher is unknown. The release lists its
 SHA-256, so you can check the file you got.
 
@@ -55,7 +57,7 @@ Lighthouse starts empty. You choose where titles, streams and subtitles come fro
 
 It follows the open Stremio add-on protocol. [Which add-ons to start with](docs/ADD-ONS.md)
 
-The development build adds direct playback presets with automatic fallback. [See what was tested](docs/ADD-ONS.md#direct-playback-presets).
+Lighthouse 0.2.0 adds direct playback presets with automatic fallback. [See what was tested](docs/ADD-ONS.md#direct-playback-presets).
 
 ### Player
 
