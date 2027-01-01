@@ -105,7 +105,8 @@ export function ExtensionsPage() {
       }}><input ref={manifestField} value={address} onChange={(event) => setAddress(event.target.value)} aria-label="Manifest address"
           placeholder="Manifest address, https://…" maxLength={4096} spellCheck={false} autoComplete="off" />
         <button className={look.button} data-primary="true" disabled={pending || !address.trim()}>Add</button></form></div>
-      {extensionProviders.map((provider) => <div key={provider.name} className={look.row}>
+      {extensionProviders.filter(provider =>
+        !catalog.data?.installed.some(item => item.id === provider.id)).map((provider) => <div key={provider.name} className={look.row}>
         <div className={look.text}>{provider.name}<small>{provider.description}</small></div>
         <div className={look.buttons}>
           {provider.publicManifest && <button type="button" className={look.button} disabled={pending}

@@ -49,7 +49,7 @@ Everything in one place: your list, what you finished, what you didn't, collecti
 
 ![Extensions](docs/page/extensions.png)
 
-Lighthouse starts empty. You choose where titles, streams and subtitles come from:
+Lighthouse comes with starter catalog, playback, and subtitle extensions already enabled. Manage them or add your own:
 
 1. Open **Settings → Extensions**.
 2. Copy an add-on's setup address and choose your options in the browser.
@@ -67,7 +67,7 @@ The pictures show made-up titles. The photos in them come from Pexels and NASA.
 
 ## Good to know
 
-- Lighthouse contains no films or shows and no source of them.
+- Lighthouse does not host films or shows. Its extensions connect to third-party catalogs and playback providers.
 - Your library, history and settings are kept on your computer.
 - It's made with Rust, Tauri, React and libmpv. [How it is built](docs/BUILDING.md#how-it-is-built)
 

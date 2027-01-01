@@ -1,10 +1,14 @@
 # Add-on setup
 
-Start with a single stream provider. Open its setup page, choose your options, then copy the generated manifest URL into **Settings → Extensions**. If the provider offers a direct manifest, you can paste that URL as-is. Keep configured manifest URLs private when they contain service credentials.
+## Starter add-ons in Lighthouse 0.2.1
 
-## In Lighthouse 0.2.0
+Torrentio, Comet, MediaFusion, Peerflix, Streaming Catalogs, Anime Kitsu, OpenSubtitles v3, Public Domain Movies, and Internet Archive Movies & Shows are already enabled. You can disable or remove them in **Settings → Extensions**. The rest are available as optional presets, and some need your own account or server.
 
-The **Extensions** page lists these add-ons. **Enable** previews a ready-to-install manifest. **Setup** opens the provider’s configuration page. After you enable a stream provider, **Play** tries eligible sources in priority order and can switch if the first source fails to start.
+## Playback and setup
+
+Press **Play** to try eligible sources in priority order. Lighthouse can try another source automatically if playback fails to start.
+
+For optional extensions, **Add** previews a ready-to-install manifest. **Copy setup address** gives you the provider’s setup page, where you can configure it and copy the generated manifest into **Settings → Extensions**. Keep configured manifest URLs private when they contain service credentials.
 
 Windows testing confirmed live Torrentio playback with Blender’s *Big Buck Bunny* and automatic recovery from a deliberately broken HTTPS source to a working stream. Streaming availability varies by provider, configuration, and title. Comet returned HTTP 403 for the test title and MediaFusion and Peerflix returned no streams for it. Public Domain Movies returned a source for *The Kid*, but playback did not start in that test. The hosted TMDB add-on manifest timed out.
 
@@ -14,7 +18,7 @@ Eligible HTTPS streams from these presets get the first playback attempt. If the
 
 | Add-on | Setup |
 | --- | --- |
-| [Internet Archive Movies & Shows](https://archive-addon.onrender.com/) | Choose **Enable** and confirm the preview. Supplies streams for matching titles from a catalog you already use. |
+| [Internet Archive Movies & Shows](https://archive-addon.onrender.com/) | Preinstalled. Supplies streams for matching titles from a catalog you already use. |
 | [Jellyfin](https://github.com/akarazniewicz/stremio-jellyfin) | Connect your Jellyfin server and install its generated manifest to play from your library. |
 | [StremThru Store](https://stremthru.elfhosted.com/stremio/store) | Choose your storage service and install the configured manifest to play files from your account. |
 

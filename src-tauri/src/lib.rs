@@ -49,6 +49,13 @@ pub fn run() {
         }
     }
     let home = home::HomeService::new(db.clone(), data_dir.as_deref());
+    if extensions::PUBLIC_RELEASE && !home.is_sample() {
+        if let Some(db) = db.as_ref().and_then(|db| db.lock().ok()) {
+            if let Err(error) = extensions::register_bundled_starters(&db) {
+                tracing::warn!(%error, "Could not register built-in extensions");
+            }
+        }
+    }
 
     if let Some(directory) = data_dir.as_deref().and_then(subtitle_fonts) {
         lighthouse_player::set_subtitle_fonts(&directory);

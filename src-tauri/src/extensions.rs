@@ -7,7 +7,7 @@ use lighthouse_addon::{
     url_requires_local_grant, validate_base_url_with_class, Manifest, TrustClass,
 };
 use lighthouse_metadata::{registry, ExtensionInfo, MetadataService};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager, State};
 use ts_rs::TS;
 use url::Url;
@@ -124,12 +124,73 @@ fn suggestions() -> Result<registry::DefaultRegistry, String> {
         .map_err(|_| "The extension registry is unavailable".into())
 }
 
-/// A build for the public (`LIGHTHOUSE_PUBLIC_RELEASE`) sets up nothing that
-/// runs on somebody else's server without their word: community extensions
-/// wait for one tap, and Stremio's own service is not offered at all. The
-/// direct TMDB and OpenSubtitles connections take their place.
-/// See docs/PROVIDERS.md.
+/// Public builds register the bundled starter manifests. Personal builds
+/// can also fetch catalog starters from the guided registry.
 pub(crate) const PUBLIC_RELEASE: bool = option_env!("LIGHTHOUSE_PUBLIC_RELEASE").is_some();
+
+#[derive(Deserialize)]
+struct BundledStarter {
+    url: String,
+    manifest: serde_json::Value,
+}
+
+fn bundled_starters() -> &'static [BundledStarter] {
+    static STARTERS: std::sync::LazyLock<Vec<BundledStarter>> = std::sync::LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../registry/starter-manifests.json"))
+            .expect("valid bundled starter manifests")
+    });
+    &STARTERS
+}
+
+fn is_bundled_starter(id: &str) -> bool {
+    bundled_starters()
+        .iter()
+        .any(|starter| starter.manifest["id"].as_str() == Some(id))
+}
+
+/// Register the reviewed manifests before showing the window. A later
+/// install, disable, or removal by the viewer takes precedence.
+pub(crate) fn register_bundled_starters(db: &lighthouse_db::Database) -> Result<(), String> {
+    let dismissed: Vec<String> = db
+        .get_app_setting(DISMISSED)
+        .map_err(|_| "Could not read starter extensions")?
+        .and_then(|value| serde_json::from_value(value).ok())
+        .unwrap_or_default();
+    let now = now_secs();
+    for starter in bundled_starters() {
+        let base = validate_base_url_with_class(&starter.url, TrustClass::Public)
+            .map_err(|error| redact_text(&error.to_string()))?;
+        let manifest = Manifest::deserialize(&starter.manifest)
+            .map_err(|error| redact_text(&error.to_string()))?;
+        manifest
+            .validate_with_class(TrustClass::Public)
+            .map_err(|error| redact_text(&error.to_string()))?;
+        if !warnings(&manifest).is_empty() {
+            return Err("A bundled starter needs individual setup".into());
+        }
+        if dismissed.contains(&manifest.id)
+            || db
+                .get_installed_extension(&manifest.id)
+                .map_err(|_| "Could not check a starter extension")?
+                .is_some()
+        {
+            continue;
+        }
+        db.install_extension(&lighthouse_db::InstalledExtension {
+            id: manifest.id,
+            name: manifest.name,
+            version: manifest.version,
+            manifest_url: Some(lighthouse_addon::manifest_url(&base).to_string()),
+            transport_url: Some(base.to_string()),
+            manifest_json: Some(starter.manifest.to_string()),
+            enabled: true,
+            installed_at: now,
+            updated_at: now,
+        })
+        .map_err(|_| "Could not register a starter extension")?;
+    }
+    Ok(())
+}
 
 fn starter_entry(entry: &registry::RegistryEntry) -> bool {
     !PUBLIC_RELEASE && known_starter(entry)
@@ -294,6 +355,31 @@ fn starter_manifest_matches(entry: &registry::RegistryEntry, manifest: &Manifest
 #[cfg(test)]
 mod starter_tests {
     use super::*;
+
+    #[test]
+    fn bundled_starters_preserve_user_choices() {
+        let db = lighthouse_db::Database::open_in_memory().unwrap();
+        register_bundled_starters(&db).unwrap();
+        let installed = db.list_installed_extensions().unwrap();
+        assert_eq!(installed.len(), 9);
+        assert!(installed.iter().all(|entry| entry.enabled));
+
+        let disabled = "com.stremio.torrentio.addon";
+        db.set_extension_enabled(disabled, false, 1).unwrap();
+        let removed = "org.example.archivemoviesearch";
+        db.uninstall_extension(removed).unwrap();
+        db.set_app_setting(DISMISSED, &serde_json::json!([removed]), 1)
+            .unwrap();
+
+        register_bundled_starters(&db).unwrap();
+        assert!(
+            !db.get_installed_extension(disabled)
+                .unwrap()
+                .unwrap()
+                .enabled
+        );
+        assert!(db.get_installed_extension(removed).unwrap().is_none());
+    }
 
     #[test]
     fn starter_catalogs_reject_scope_changes_and_configuration() {
@@ -775,9 +861,10 @@ pub fn extension_set_enabled(
 
 #[tauri::command]
 pub fn extension_remove(id: String, state: State<'_, AppState>) -> Result<(), String> {
-    if providers::SERVICES
-        .iter()
-        .any(|service| service.extension_id() == id)
+    if is_bundled_starter(&id)
+        || providers::SERVICES
+            .iter()
+            .any(|service| service.extension_id() == id)
         || suggestions()?
             .guided()
             .any(|entry| entry.id == id && starter_entry(entry))
