@@ -881,7 +881,10 @@ fn play_choices(
         return Ok(0.0);
     }
     if !player.is_mpv_available() {
-        return Err("The playback engine is unavailable".into());
+        return Err(player
+            .unavailable_reason()
+            .unwrap_or("The playback engine is unavailable")
+            .to_owned());
     }
     if player.is_active() {
         player.stop()?;

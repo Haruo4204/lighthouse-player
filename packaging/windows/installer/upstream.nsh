@@ -21,10 +21,14 @@
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-  ClearErrors
-  CopyFiles /SILENT "$PLUGINSDIR\libmpv-2.dll" "$INSTDIR"
-  ${If} ${Errors}
-    MessageBox MB_ICONSTOP|MB_OK "Lighthouse could not install the playback library. Try running the installer again." /SD IDOK
+  nsExec::ExecToStack /TIMEOUT=240000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Get-UpstreamLibmpv.ps1" -InstalledDll "$INSTDIR\libmpv-2.dll" -Stage "$PLUGINSDIR" -Install'
+  Pop $0
+  Pop $1
+  ${If} $0 != "0"
+    FileOpen $2 "$TEMP\Lighthouse-libmpv-install.log" w
+    FileWrite $2 "Playback library install failed ($0): $1$\r$\n"
+    FileClose $2
+    MessageBox MB_ICONSTOP|MB_OK "Lighthouse could not install or verify the playback library. Try running the installer again." /SD IDOK
     SetErrorLevel 1
     Abort
   ${EndIf}
