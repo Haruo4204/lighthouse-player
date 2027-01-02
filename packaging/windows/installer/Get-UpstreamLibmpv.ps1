@@ -1,23 +1,34 @@
 param(
     [Parameter(Mandatory)] [string] $InstalledDll,
-    [Parameter(Mandatory)] [string] $Stage
+    [Parameter(Mandatory)] [string] $Stage,
+    [switch] $Install
 )
 
 $ErrorActionPreference = 'Stop'
 function Get-Sha256([string] $Path) {
-    $input = [IO.File]::OpenRead($Path)
+    $stream = [IO.File]::OpenRead($Path)
     $sha256 = [Security.Cryptography.SHA256]::Create()
     try {
-        [BitConverter]::ToString($sha256.ComputeHash($input)).Replace('-', '')
+        [BitConverter]::ToString($sha256.ComputeHash($stream)).Replace('-', '')
     }
     finally {
         $sha256.Dispose()
-        $input.Dispose()
+        $stream.Dispose()
     }
 }
 try {
     $pin = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'libmpv-provenance.json') -Raw | ConvertFrom-Json
     $output = Join-Path $Stage 'libmpv-2.dll'
+    if ($Install) {
+        if ((Get-Sha256 $output) -ne $pin.dll_sha256) {
+            throw 'The staged playback library checksum did not match.'
+        }
+        [IO.File]::Copy($output, $InstalledDll, $true)
+        if ((Get-Sha256 $InstalledDll) -ne $pin.dll_sha256) {
+            throw 'The installed playback library checksum did not match.'
+        }
+        exit 0
+    }
     if ((Test-Path -LiteralPath $InstalledDll -PathType Leaf) -and
         (Get-Sha256 $InstalledDll) -eq $pin.dll_sha256) {
         Copy-Item -LiteralPath $InstalledDll -Destination $output

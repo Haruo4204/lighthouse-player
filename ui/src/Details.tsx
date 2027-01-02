@@ -31,8 +31,8 @@ function day(date: string | null) {
     ? value.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : undefined;
 }
 
-export function Details({ watching, open, openPerson, close, canPlay, reduced }: {
-  watching: Watching; open: (card: HomeCard) => void; openPerson: (person: PersonLink) => void; close: () => void; canPlay: boolean; reduced: boolean;
+export function Details({ watching, open, openPerson, close, canPlay, engineWarning, reduced }: {
+  watching: Watching; open: (card: HomeCard) => void; openPerson: (person: PersonLink) => void; close: () => void; canPlay: boolean; engineWarning: string | undefined; reduced: boolean;
 }) {
   const { card, origin } = watching;
   const client = useQueryClient();
@@ -197,7 +197,7 @@ export function Details({ watching, open, openPerson, close, canPlay, reduced }:
               options={collections.map((item) => [item.id, item.name] as const)} onChange={(id) => collect.mutate(id)} />}
           </div>
           {!series && data?.next?.remainingMinutes != null && resuming && <p className={styles.quiet}>{minutes(data.next.remainingMinutes)} left</p>}
-          {!canPlay && <p role="alert" className={styles.error}>The playback engine is unavailable.</p>}
+          {engineWarning && <p role="alert" className={styles.error}>{engineWarning}</p>}
           {failure && <p role="alert" className={styles.error}>{String(failure)}</p>}
         </div>
         {(!!data?.cast.length || !!data?.directors.length) && <dl className={styles.people}>

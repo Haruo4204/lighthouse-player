@@ -21,8 +21,9 @@ pub fn initialize(app: &AppHandle) {
     let mut player = state.player.lock().expect("player state at startup");
     match create_backdrop(app) {
         Ok(backdrop) => {
+            let wid = backdrop.wid_value();
             let _ = BACKDROP.set(backdrop);
-            player.spawn_engine(Some(backdrop.hwnd() as i64));
+            player.spawn_engine(Some(wid));
         }
         Err(error) => player.mark_unavailable(format!("Could not prepare the player: {error}")),
     }

@@ -509,7 +509,7 @@ export function Home() {
         </div>}
       </div>
       </div>
-      {watching && <Details key={watching.card.id} watching={watching} reduced={!!reducedMotion} canPlay={canPlay}
+      {watching && <Details key={watching.card.id} watching={watching} reduced={!!reducedMotion} canPlay={canPlay} engineWarning={engineWarning}
         open={openCard} openPerson={openPerson} close={() => setTrail((before) => before.slice(0, -1))} />}
       {(intro === "welcome" || welcoming) && <WelcomePage cards={welcome.data?.cards ?? []} reduced={!!reducedMotion} ready={!!stage && stage.id === coming?.id}
         leaving={() => { setWelcoming(true); setIntro("leaving"); window.setTimeout(() => setIntro("done"), 1000); }}
